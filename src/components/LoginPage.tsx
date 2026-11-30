@@ -69,19 +69,19 @@ export const LoginPage: React.FC<LoginPageProps> = ({ people, onLogin }) => {
     const cleanUser = adminUsername.trim().toLowerCase();
     const cleanPass = adminPassword.trim();
 
-    if (cleanUser === 'admin' && cleanPass === 'administrator') {
+    if (cleanUser === 'admin' && cleanPass === 'HRpassword#') {
       onLogin({
         type: 'admin',
         username: adminUsername.trim(),
       });
     } else {
-      setAdminError('Invalid credentials. Use username "Admin" and password "administrator".');
+      setAdminError('Invalid credentials. Please contact your system administrator.');
     }
   };
 
   const handleQuickFillAdmin = () => {
     setAdminUsername('Admin');
-    setAdminPassword('administrator');
+    setAdminPassword('');
     setAdminError(null);
   };
 
@@ -403,19 +403,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ people, onLogin }) => {
                     <span>Sign In to Admin Console</span>
                     <ArrowRight className="w-4 h-4 text-[#FFD700]" />
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={handleQuickFillAdmin}
-                    className="py-3 px-3 bg-[#F4F6F9] hover:bg-[#EAEFF5] text-[#0A192F] font-semibold text-xs rounded-xl transition-colors cursor-pointer border border-[#E2E8F0]"
-                    title="Quick fill username Admin and password administrator"
-                  >
-                    Quick Demo Fill
-                  </button>
-                </div>
-
-                <div className="pt-2 text-center text-[11px] text-slate-500">
-                  Default credentials: Username <strong className="text-[#0A192F]">Admin</strong> · Password <strong className="text-[#0A192F]">administrator</strong>
                 </div>
               </form>
             )}
