@@ -30,6 +30,7 @@ export const DEFAULT_CLUSTERS: DepartmentCluster[] = [
       'Security & Safety',
       'USPC Liaison',
       'MOWT',
+      'Human Resources',
     ],
   },
   {
@@ -260,6 +261,9 @@ export const DEFAULT_ROSTER: Person[] = [
   // ── MOWT ────────────────────────────────────────────────────────────────────
   { id: 'EMP-MW1', name: 'David Ruhinda',           department: 'MOWT',                               role: 'Ministry Rep',           email: 'david.ruhinda@org.project',          facility: 'Kampala',  isSupervisor: false },
   { id: 'EMP-MW2', name: 'Masiko Brian',             department: 'MOWT',                               role: 'Ministry Rep',           email: 'masiko.brian@org.project',           facility: 'Kampala',  isSupervisor: false },
+
+  // ── HR Department (entity) ───────────────────────────────────────────────────
+  { id: 'DEPT-HR', name: 'HR Department',            department: 'Human Resources',                    role: 'HR Department',          email: 'hr@org.project',                     facility: 'Kampala',  isSupervisor: false },
 
   // ── Finance & Accounts ───────────────────────────────────────────────────────
   { id: 'EMP-FA1', name: 'Kato Andrew',             department: 'Finance & Accounts',                 role: 'Project Accountant',     email: 'kato.andrew@org.project',            facility: 'Kampala',  isSupervisor: false },

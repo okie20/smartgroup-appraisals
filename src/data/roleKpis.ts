@@ -854,6 +854,70 @@ export const ROLE_KPI_GROUPS: RoleKpiGroup[] = [
       },
     ],
   },
+
+  // ── HR Department ──────────────────────────────────────────────────────────
+  {
+    roleLabel: 'HR Department',
+    roleMatches: ['hr department'],
+    kpis: [
+      {
+        id: 'kpi-hr-recruitment',
+        title: 'Recruitment & Staffing',
+        description:
+          'How well does the HR department fill vacancies with suitable people and help new staff settle in through induction and a clear introduction to their roles, policies and teams?',
+        lowLabel: 'Vacancies unfilled, poor onboarding',
+        highLabel: 'Vacancies filled quickly, excellent onboarding',
+      },
+      {
+        id: 'kpi-hr-performance',
+        title: 'Performance Management',
+        description:
+          'How is the Performance Management or Appraisals done at Mid year / End year / Probation?',
+        lowLabel: 'Appraisals inconsistent or not conducted',
+        highLabel: 'Appraisals thorough, timely and fair',
+      },
+      {
+        id: 'kpi-hr-payroll',
+        title: 'Payroll',
+        description:
+          'How timely and accurately are payrolls processed and any communications made for staff?',
+        lowLabel: 'Frequent errors or delays',
+        highLabel: 'Always accurate and on time',
+      },
+      {
+        id: 'kpi-hr-policies',
+        title: 'Policies & Fairness',
+        description:
+          'How clearly are company policies and procedures communicated to staff, and how consistently and fairly are they applied?',
+        lowLabel: 'Policies unclear or unfairly applied',
+        highLabel: 'Policies clear, consistent and fair',
+      },
+      {
+        id: 'kpi-hr-relations',
+        title: 'Employee Relations & Welfare',
+        description:
+          'How approachable, fair and confidential is the HR department in handling staff concerns, grievances, discipline and welfare matters?',
+        lowLabel: 'Unapproachable, concerns poorly handled',
+        highLabel: 'Highly approachable, concerns handled with care',
+      },
+      {
+        id: 'kpi-hr-responsiveness',
+        title: 'Responsiveness & Service Delivery',
+        description:
+          'How promptly and accurately does the HR department handle staff requests such as leave, contracts, letters and other HR matters?',
+        lowLabel: 'Requests often delayed or inaccurate',
+        highLabel: 'Requests handled promptly and accurately',
+      },
+      {
+        id: 'kpi-hr-training',
+        title: 'Training & Performance Appraisal',
+        description:
+          'How effective is the HR department in organising staff training and development, and in running a fair and transparent performance appraisal process?',
+        lowLabel: 'Training rarely organised, appraisal process unclear',
+        highLabel: 'Training well organised, appraisal process fair and transparent',
+      },
+    ],
+  },
 ];
 
 /**
