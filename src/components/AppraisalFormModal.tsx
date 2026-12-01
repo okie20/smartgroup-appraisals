@@ -299,6 +299,9 @@ export const AppraisalFormModal: React.FC<AppraisalFormModalProps> = ({
 
   const reviewee = initialReviewee;
 
+  // Is this evaluating the HR Department entity (not an individual)?
+  const isHRDept = reviewee.id === 'DEPT-HR';
+
   const revieweeIsSupervisor = useMemo(() => isPersonSupervisor(reviewee), [reviewee]);
 
   // Role-specific KPI group (Section A Core KPIs)
@@ -411,7 +414,7 @@ export const AppraisalFormModal: React.FC<AppraisalFormModalProps> = ({
           <div>
             <div className="flex items-center gap-2 flex-wrap mb-1">
               <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-full">
-                Peer Appraisal
+                {isHRDept ? 'Department Evaluation' : 'Peer Appraisal'}
               </span>
               {annexRuleTitle && (
                 <span className="text-[11px] font-medium text-slate-700 bg-white border border-slate-300 px-2 py-0.5 rounded-full flex items-center gap-1">
@@ -425,7 +428,9 @@ export const AppraisalFormModal: React.FC<AppraisalFormModalProps> = ({
                 </span>
               )}
             </div>
-            <h2 className="text-base font-black text-slate-900">Staff Performance Appraisal Form</h2>
+            <h2 className="text-base font-black text-slate-900">
+              {isHRDept ? 'HR Department Evaluation Form' : 'Staff Performance Appraisal Form'}
+            </h2>
             <p className="text-[11px] text-slate-500 mt-0.5">
               Reviewer: <strong className="text-slate-700">{reviewer.name}</strong>
               {' · '}{reviewer.department}
@@ -463,24 +468,30 @@ export const AppraisalFormModal: React.FC<AppraisalFormModalProps> = ({
               <SectionHeader icon={<Users className="w-4 h-4 text-indigo-500" />} label="SECTION A" title="Demographics" />
 
               <div className="space-y-4 mt-4">
-                {/* Employee being reviewed */}
+                {/* Employee / Department being reviewed */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Employee Being Reviewed
+                    {isHRDept ? 'Department Being Evaluated' : 'Employee Being Reviewed'}
                   </label>
                   <div className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5">
-                    <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
-                      {reviewee.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
-                    </div>
+                    {isHRDept ? (
+                      <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">HR</div>
+                    ) : (
+                      <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
+                        {reviewee.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
+                      </div>
+                    )}
                     <div>
                       <p className="text-xs font-bold text-slate-900">{reviewee.name}</p>
-                      <p className="text-[11px] text-slate-500">{reviewee.role} · {reviewee.department}</p>
+                      <p className="text-[11px] text-slate-500">
+                        {isHRDept ? 'Department — Human Resources · Kampala' : `${reviewee.role} · ${reviewee.department}`}
+                      </p>
                     </div>
                   </div>
-                  {revieweeIsSupervisor && (
+                  {isHRDept && (
                     <p className="mt-1.5 text-[11px] text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
                       <Info className="w-3 h-3 shrink-0" />
-                      This employee holds a supervisory/management role — additional supervisor-specific questions will appear in Section B.
+                      You are evaluating the HR Department as a whole — not an individual. Please rate based on your direct experience with the department.
                     </p>
                   )}
                 </div>
@@ -488,10 +499,13 @@ export const AppraisalFormModal: React.FC<AppraisalFormModalProps> = ({
                 {/* Relationship */}
                 <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Your Relationship to the Employee <span className="text-rose-500">*</span>
+                      Your Relationship to the {isHRDept ? 'HR Department' : 'Employee'} <span className="text-rose-500">*</span>
                     </label>
                     <div className="flex flex-wrap gap-2">
-                      {(['Manager / Supervisor', 'Peer / Colleague', 'Direct Report'] as RelationshipType[]).map((r) => (
+                      {(isHRDept
+                        ? ['Manager / Supervisor', 'Peer / Colleague', 'Direct Report'] as RelationshipType[]
+                        : ['Manager / Supervisor', 'Peer / Colleague', 'Direct Report'] as RelationshipType[]
+                      ).map((r) => (
                         <button
                           key={r}
                           type="button"
@@ -594,7 +608,12 @@ export const AppraisalFormModal: React.FC<AppraisalFormModalProps> = ({
 
             {/* ════ SECTION B: PERFORMANCE RATINGS ════ */}
             <section>
-              <SectionHeader icon={<Star className="w-4 h-4 text-amber-500" />} label="SECTION B" title="Performance Ratings" />
+              <SectionHeader
+                icon={<Star className="w-4 h-4 text-amber-500" />}
+                label="SECTION B"
+                title={isHRDept ? 'Behaviour & Conduct Ratings' : 'Performance Ratings'}
+                subtitle={isHRDept ? 'Rate the HR department staff on the following behavioural indicators based on your direct interactions.' : undefined}
+              />
 
               <div className="mt-4 space-y-4">
                 {perfItems.map((item, idx) => (
@@ -617,18 +636,34 @@ export const AppraisalFormModal: React.FC<AppraisalFormModalProps> = ({
               <SectionHeader icon={<Trophy className="w-4 h-4 text-amber-500" />} label="SECTION C" title="Key Achievements" />
               <div className="mt-4">
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  What are the KEY ACHIEVEMENTS made by this staff in this period?{' '}
+                  {isHRDept
+                    ? 'What are the KEY ACHIEVEMENTS of the HR Department in this period?'
+                    : 'What are the KEY ACHIEVEMENTS made by this staff in this period?'}{' '}
                   <span className="text-rose-500">*</span>
                 </label>
                 <div className="mb-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2.5 text-[11px] text-blue-800 space-y-1">
-                  <p className="font-semibold">Please list 2–3 specific achievements. Examples:</p>
-                  <ul className="space-y-0.5 ml-2">
-                    <li>• Reduced errors at verification desk from 10% to 2%</li>
-                    <li>• Trained 5 new staff</li>
-                    <li>• Led queue management during peak month of August</li>
-                    <li>• Received positive client feedback / No complaints</li>
-                  </ul>
-                  <p className="text-blue-700">If no major achievement: write "No major achievement noted" or "Maintained good performance"</p>
+                  {isHRDept ? (
+                    <>
+                      <p className="font-semibold">Please list 2–3 specific HR department achievements. Examples:</p>
+                      <ul className="space-y-0.5 ml-2">
+                        <li>• Filled vacancies quickly and onboarded new staff well</li>
+                        <li>• Resolved staff concerns promptly and fairly</li>
+                        <li>• Organised training or staff engagement activities that improved skills or morale</li>
+                      </ul>
+                      <p className="text-blue-700">If no major achievement: write "No major achievement noted" or "Maintained good performance"</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="font-semibold">Please list 2–3 specific achievements. Examples:</p>
+                      <ul className="space-y-0.5 ml-2">
+                        <li>• Reduced errors at verification desk from 10% to 2%</li>
+                        <li>• Trained 5 new staff</li>
+                        <li>• Led queue management during peak month of August</li>
+                        <li>• Received positive client feedback / No complaints</li>
+                      </ul>
+                      <p className="text-blue-700">If no major achievement: write "No major achievement noted" or "Maintained good performance"</p>
+                    </>
+                  )}
                 </div>
                 <textarea
                   rows={4}
