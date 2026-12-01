@@ -255,6 +255,7 @@ export const DEFAULT_ROSTER: Person[] = [
   { id: 'EMP-UL2', name: 'Sylvia Nabunya Katende',  department: 'USPC Liaison',                       role: 'Administrator',          email: 'sylvia.katende@org.project',         facility: 'Kampala',  isSupervisor: false },
   { id: 'EMP-UL3', name: 'Alfred Mwumva',           department: 'USPC Liaison',                       role: 'Finance Director',       email: 'alfred.mwumva@org.project',          facility: 'Kampala',  isSupervisor: true  },
   { id: 'EMP-UL4', name: 'Karungi Florence',        department: 'USPC Liaison',                       role: 'Senior Accountant',      email: 'karungi.florence@org.project',       facility: 'Kampala',  isSupervisor: false },
+  { id: 'EMP-UL5', name: 'Mugerwa George',          department: 'USPC Liaison',                       role: 'Managing Director',      email: 'mugerwa.george@org.project',         facility: 'Kampala',  isSupervisor: true  },
 
   // ── MOWT ────────────────────────────────────────────────────────────────────
   { id: 'EMP-MW1', name: 'David Ruhinda',           department: 'MOWT',                               role: 'Ministry Rep',           email: 'david.ruhinda@org.project',          facility: 'Kampala',  isSupervisor: false },
