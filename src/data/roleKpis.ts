@@ -831,6 +831,49 @@ export const ROLE_KPI_GROUPS: RoleKpiGroup[] = [
     ],
   },
 
+  // ── Production Manager ─────────────────────────────────────────────────────
+  {
+    roleLabel: 'Production Manager',
+    roleMatches: ['production manager'],
+    kpis: [
+      {
+        id: 'kpi-pm-output',
+        title: 'Production Output & Quality',
+        description: 'Rate how effectively the employee oversees production output and ensures quality standards are met throughout the process.',
+        lowLabel: 'Output poor, quality standards frequently missed',
+        highLabel: 'Output consistently high, quality standards always met',
+      },
+      {
+        id: 'kpi-pm-workflow',
+        title: 'Workflow & Process Management',
+        description: 'Rate how well the employee manages and optimises production workflows to ensure efficiency and minimal downtime.',
+        lowLabel: 'Workflows disorganised, frequent bottlenecks',
+        highLabel: 'Workflows well managed, downtime minimal',
+      },
+      {
+        id: 'kpi-pm-team',
+        title: 'Team Supervision & Development',
+        description: 'Rate how effectively the employee supervises the production team, assigns tasks and supports staff development.',
+        lowLabel: 'Poor supervision, team underperforms',
+        highLabel: 'Excellent supervision, team consistently effective',
+      },
+      {
+        id: 'kpi-pm-safety',
+        title: 'Safety & Compliance',
+        description: 'Rate how well the employee ensures the production environment complies with health, safety and operational regulations.',
+        lowLabel: 'Safety standards frequently breached',
+        highLabel: 'Full compliance, safety culture well maintained',
+      },
+      {
+        id: 'kpi-pm-reporting',
+        title: 'Reporting & Continuous Improvement',
+        description: 'Rate the employee\'s effectiveness in reporting on production performance and driving continuous improvement initiatives.',
+        lowLabel: 'Reports rare, little improvement contribution',
+        highLabel: 'Reports timely and insightful, strong improvement record',
+      },
+    ],
+  },
+
   // ── Customer Care Officer / Rep / Call Centre ──────────────────────────────
   {
     roleLabel: 'Customer Care Officer',
