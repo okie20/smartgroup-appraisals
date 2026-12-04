@@ -203,146 +203,27 @@ export const LoginPage: React.FC<LoginPageProps> = ({ people, onLogin }) => {
               </button>
             </div>
 
-            {/* TAB 1: EMPLOYEE PASSWORDLESS SIGN-IN */}
+            {/* TAB 1: EMPLOYEE PERSONAL LINK ONLY */}
             {activeTab === 'employee' && (
-              <div className="space-y-4">
-                {people.length === 0 ? (
-                  <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-6 text-center space-y-3">
-                    <div className="w-12 h-12 rounded-2xl bg-[#0A192F] text-[#FFD700] flex items-center justify-center mx-auto shadow-sm border border-[#FFC700]/30">
-                      <User className="w-6 h-6" />
-                    </div>
-                    <h4 className="font-bold text-base text-[#0A192F]">Roster is Clean & Ready</h4>
-                    <p className="text-xs text-slate-500 leading-relaxed max-w-sm mx-auto">
-                      All previous data has been cleared. Sign in as HR & Admin to add employees, formulate departments, or import your Excel spreadsheet.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('admin')}
-                      className="px-4 py-2 bg-[#0A192F] hover:bg-[#132E52] text-[#FFD700] hover:text-white font-bold text-xs rounded-xl shadow-sm transition-colors cursor-pointer inline-flex items-center gap-1.5 border border-[#FFC700]/50"
-                    >
-                      <span>Go to HR & Admin Sign-In</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#FFD700]" />
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    <div>
-                      <h3 className="text-lg font-bold text-[#0A192F]">
-                        Select Your Name to Enter Workspace
-                      </h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        No password required. Click your name from the directory below to open your confidential evaluation desk.
-                      </p>
-                    </div>
-
-                {/* Instant Search Box */}
-                <div className="relative">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    placeholder="Search name, job title, department, or facility..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs sm:text-sm text-[#0A192F] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0A192F] focus:border-[#FFC700] focus:bg-white transition-all font-medium"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
-                    >
-                      ✕
-                    </button>
-                  )}
+              <div className="flex flex-col items-center justify-center py-8 space-y-5">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#FFC700] via-[#FFD700] to-[#FFE566] text-[#0A192F] font-black text-2xl flex items-center justify-center shadow-md border border-[#FFC700]/30">
+                  🔒
                 </div>
-
-                {/* Facility Filter Pills */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
-                  <button
-                    onClick={() => setSelectedFacility('ALL')}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                      selectedFacility === 'ALL'
-                        ? 'bg-[#0A192F] text-[#FFD700] border border-[#FFC700]/70 shadow-xs font-bold'
-                        : 'bg-[#F1F5F9] text-slate-700 hover:bg-[#EAEFF5]'
-                    }`}
-                  >
-                    All Facilities ({people.length})
-                  </button>
-                  {ALL_FACILITIES.map((fac) => (
-                    <button
-                      key={fac}
-                      onClick={() => setSelectedFacility(selectedFacility === fac ? 'ALL' : fac)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                        selectedFacility === fac
-                          ? 'bg-[#0A192F] text-[#FFD700] border border-[#FFC700]/70 shadow-xs font-bold'
-                          : 'bg-[#F1F5F9] text-slate-700 hover:bg-[#EAEFF5]'
-                      }`}
-                    >
-                      {fac}
-                    </button>
-                  ))}
+                <div className="text-center max-w-sm">
+                  <h3 className="text-lg font-black text-[#0A192F] mb-2">
+                    Access via Personal Link Only
+                  </h3>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    This appraisal portal is accessible through your personal direct link only.
+                    Please use the link shared with you by HR via WhatsApp or SMS.
+                  </p>
                 </div>
-
-                {/* Scrollable list of staff members */}
-                <div className="max-h-[300px] overflow-y-auto space-y-1.5 pr-1 divide-y divide-[#EAEFF5]">
-                  {filteredEmployees.map((person) => {
-                    const initials = person.name
-                      .split(' ')
-                      .map((n) => n[0])
-                      .slice(0, 2)
-                      .join('');
-                    const facility = getPersonFacility(person);
-
-                    return (
-                      <div
-                        key={person.id}
-                        onClick={() => handleSelectEmployee(person)}
-                        className="p-2.5 rounded-xl border border-[#EAEFF5] hover:border-[#FFC700] hover:bg-[#FFFDF5] hover:shadow-sm transition-all flex items-center justify-between gap-3 cursor-pointer group"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-8 h-8 rounded-full bg-[#0A192F] text-[#FFD700] font-black text-xs flex items-center justify-center transition-colors shrink-0 border border-[#FFC700]/60 shadow-[0_0_8px_rgba(255,199,0,0.2)]">
-                            {initials}
-                          </div>
-                          <div className="min-w-0">
-                            <div className="font-bold text-xs sm:text-sm text-[#0A192F] group-hover:text-[#0A192F] truncate">
-                              {person.name}
-                            </div>
-                            <div className="text-[11px] text-slate-500 truncate flex items-center gap-1.5">
-                              <span>{person.role}</span>
-                              <span>·</span>
-                              <span>{person.department}</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="text-[10px] font-semibold text-slate-700 bg-[#EAEFF5] px-2 py-0.5 rounded-md flex items-center gap-1">
-                            <MapPin className="w-3 h-3 text-slate-400" />
-                            {facility}
-                          </span>
-                          <span className="text-xs font-black text-[#D49B00] group-hover:text-[#A87800] group-hover:translate-x-0.5 transition-all hidden sm:inline">
-                            Enter Desk →
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-
-                  {filteredEmployees.length === 0 && (
-                    <div className="p-8 text-center text-xs text-slate-400">
-                      No employee found matching your search. Try another name or facility.
-                    </div>
-                  )}
+                <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-5 py-4 text-xs text-slate-500 text-left w-full max-w-sm space-y-1.5">
+                  <p className="font-semibold text-[#0A192F]">Don't have your link?</p>
+                  <p>Contact HR to have your personal access link resent to you via WhatsApp or SMS.</p>
                 </div>
-
-                <div className="pt-2 text-[11px] text-slate-400 flex items-center justify-between">
-                  <span>🔒 Secure device session stored locally</span>
-                  <span>{people.length} Registered Personnel</span>
-                </div>
-              </>
+              </div>
             )}
-          </div>
-        )}
 
             {/* TAB 2: HR ADMINISTRATOR LOGIN */}
             {activeTab === 'admin' && (
