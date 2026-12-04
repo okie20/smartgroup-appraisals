@@ -4,12 +4,9 @@ import {
   Clock,
   FileText,
   ShieldCheck,
-  Search,
-  ArrowRight,
   LogOut,
   Lock,
   KeyRound,
-  Smartphone,
 } from 'lucide-react';
 import { Person, AllocatedGroup, AppraisalSubmission, DepartmentCluster } from '../types';
 import { AppraisalFormModal } from './AppraisalFormModal';
@@ -140,164 +137,22 @@ export const AppraisalPortalView: React.FC<AppraisalPortalViewProps> = ({
 
   // ── Sign-in screen (no user selected) ──────────────────────────────────────
   if (!currentUser) {
-    // If they arrived via a direct link but no match was found, show a simple message
-    if (lockedByDirectLink) {
-      return (
-        <div className="flex items-center justify-center min-h-[60vh]">
-          <div className="bg-white border border-slate-200 rounded-xl p-8 max-w-sm text-center shadow-sm">
-            <div className="text-3xl mb-3">🔒</div>
-            <h2 className="text-base font-black text-slate-900 mb-2">Link not recognised</h2>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Your direct link could not be matched to a staff member. Please contact HR for a new link.
-            </p>
-          </div>
-        </div>
-      );
-    }
-
     return (
-      <div className="space-y-6">
-        {/* Banner */}
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-2 text-xs text-slate-500 mb-1.5">
-              <span className="font-semibold text-indigo-700">Employee Appraisal Portal</span>
-              <span aria-hidden="true">·</span>
-              <span>{people.length} Team Members</span>
-            </div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-              Sign In to Your Appraisal Workspace
-            </h1>
-            <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-              Select your name below to open your personal workspace. Your browser will{' '}
-              <strong>automatically remember you</strong> so returning visits open straight
-              to your workspace without selecting again.
-            </p>
+      <div className="flex items-center justify-center min-h-[70vh] px-4">
+        <div className="bg-white border border-slate-200 rounded-2xl p-10 max-w-md w-full text-center shadow-sm">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#FFC700] via-[#FFD700] to-[#FFE566] text-[#0A192F] font-black text-2xl flex items-center justify-center mx-auto mb-5 shadow-md">
+            🔒
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-100 text-xs">
-            <div className="bg-slate-50 rounded-lg p-3 border border-slate-100 flex items-start gap-2.5">
-              <Smartphone className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-800 font-semibold block">Automatic Device Remember:</strong>
-                <span className="text-slate-500">
-                  Select your profile once. Your session persists for the entire appraisal cycle.
-                </span>
-              </div>
-            </div>
-            <div className="bg-slate-50 rounded-lg p-3 border border-slate-100 flex items-start gap-2.5">
-              <KeyRound className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-800 font-semibold block">Personal Direct Link:</strong>
-                <span className="text-slate-500">
-                  HR can share your unique link (e.g.{' '}
-                  <code className="text-indigo-700 font-mono">?staff=EMP-014</code>) via
-                  WhatsApp or SMS for instant access.
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Search */}
-          <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4 border-t border-slate-100">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={loginSearch}
-                onChange={(e) => setLoginSearch(e.target.value)}
-                onKeyDown={handleSearchKeyDown}
-                placeholder="Type your name, staff ID or department…"
-                className="w-full pl-9 pr-3 py-2 text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition-all"
-              />
-            </div>
-            <select
-              value={selectedDeptFilter}
-              onChange={(e) => setSelectedDeptFilter(e.target.value)}
-              className="px-3 py-2 text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
-            >
-              <option value="ALL">All Departments ({departments.length})</option>
-              {departments.map((d) => (
-                <option key={d} value={d}>{d}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Staff directory grid */}
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-              {filteredLoginPeople.length} staff member{filteredLoginPeople.length !== 1 ? 's' : ''} found
-            </span>
-            <span className="text-[11px] text-slate-400">
-              Click your name to open your workspace
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            {filteredLoginPeople.map((person) => {
-              const rule = getRevieweeAnnexRule(person);
-              const assignedGroups = groups.filter((g) => g.memberIds.includes(person.id));
-              const subsDone = assignedGroups.filter((g) => {
-                const s = getAppraisalSubmission(submissions, person.id, g.revieweeId);
-                return s?.status === 'submitted';
-              }).length;
-              const isCopied = copiedId === person.id;
-
-              return (
-                <div
-                  key={person.id}
-                  onClick={() => onSelectUser(person.id)}
-                  className="bg-white border border-slate-200 hover:border-slate-900 hover:shadow-md rounded-xl p-4 transition-all group flex flex-col justify-between cursor-pointer"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-slate-900 group-hover:text-white transition-colors">
-                        {person.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-mono text-slate-500 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-100">
-                          {person.id}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={(e) => handleCopyLink(person.id, e)}
-                          title="Copy personal direct link"
-                          className="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
-                        >
-                          {isCopied
-                            ? <Check className="w-3.5 h-3.5 text-emerald-600" />
-                            : <Copy className="w-3.5 h-3.5" />}
-                        </button>
-                      </div>
-                    </div>
-
-                    <h3 className="text-sm font-bold text-slate-900">{person.name}</h3>
-                    <p className="text-xs text-slate-600 line-clamp-1">{person.role}</p>
-                    <span className="inline-block text-[11px] font-medium text-slate-500 mt-0.5">
-                      {person.department}
-                    </span>
-
-                    {rule && (
-                      <div className="mt-2 text-[10px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded flex items-center gap-1 w-fit">
-                        <ShieldCheck className="w-3 h-3 text-indigo-600" />
-                        Rule #{rule.orderNumber}: {rule.functionTitle}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="text-[11px] text-slate-500">
-                      {subsDone} of {assignedGroups.length} reviews submitted
-                    </span>
-                    <span className="text-xs font-semibold text-slate-900 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                      Sign In <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
+          <h2 className="text-xl font-black text-slate-900 mb-2">
+            Access via Personal Link Only
+          </h2>
+          <p className="text-sm text-slate-500 leading-relaxed mb-6">
+            This appraisal portal is accessible through your personal direct link only.
+            Please use the link shared with you by HR via WhatsApp or SMS.
+          </p>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-500 text-left space-y-1.5">
+            <p className="font-semibold text-slate-700">Don't have your link?</p>
+            <p>Contact HR to have your personal access link resent to you.</p>
           </div>
         </div>
       </div>
