@@ -278,17 +278,23 @@ export const HRAppraisalDashboard: React.FC<HRAppraisalDashboardProps> = ({
     return people.map((person) => {
       const group = groups.find((g) => g.revieweeId === person.id);
       const panelReviewerIds = group?.memberIds || [];
-      const totalPanel = panelReviewerIds.length;
+
+      // Only count reviewers who actually exist in the roster
+      const knownReviewerIds = panelReviewerIds.filter(id => peopleMap.has(id));
+      const totalPanel = knownReviewerIds.length;
 
       let completedReviews = 0;
       let totalRatingSum = 0;
       let ratedCount = 0;
 
+      // panelDetails includes all IDs (known + unknown) for the expanded view
+      // but completedReviews counts only known roster members
       const panelDetails = panelReviewerIds.map((reviewerId) => {
         const reviewer = peopleMap.get(reviewerId);
         const sub = getAppraisalSubmission(submissions, reviewerId, person.id);
         const isDone = sub?.status === 'submitted';
-        if (isDone) {
+        if (isDone && reviewer) {
+          // Only count toward progress if reviewer is a known roster member
           completedReviews++;
           const score = calculateAverageRating(sub.ratings);
           if (score > 0) {
