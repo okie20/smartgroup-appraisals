@@ -889,19 +889,22 @@ export const HRAppraisalDashboard: React.FC<HRAppraisalDashboardProps> = ({
                                     <span className="text-xs text-slate-500">Group #{item.group?.number || '—'}</span>
                                   </div>
                                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                                    {item.panelDetails.map((pd, pidx) => {
-                                      const reviewer = pd.reviewer;
-                                      const sub = pd.submission;
-                                      const isDone = sub?.status === 'submitted';
-                                      const rawAvg = sub ? calculateAverageRating(sub.ratings) : 0;
-                                      const pct = rawAvg > 0 ? Number(((rawAvg / 10) * 100).toFixed(0)) : 0;
-                                      if (!reviewer) return null;
-                                      return (
+                                    {(() => {
+                                      let visibleIdx = 0;
+                                      return item.panelDetails.map((pd) => {
+                                        const reviewer = pd.reviewer;
+                                        const sub = pd.submission;
+                                        const isDone = sub?.status === 'submitted';
+                                        const rawAvg = sub ? calculateAverageRating(sub.ratings) : 0;
+                                        const pct = rawAvg > 0 ? Number(((rawAvg / 10) * 100).toFixed(0)) : 0;
+                                        if (!reviewer) return null;
+                                        visibleIdx++;
+                                        return (
                                         <div key={reviewer.id} className="border border-slate-200 rounded-lg p-3 bg-slate-50/50 flex flex-col justify-between">
                                           <div>
                                             <div className="flex items-start justify-between gap-1 mb-1">
                                               <span className="text-[11px] font-bold text-slate-900">
-                                                {pidx + 1}. {reviewer.name}
+                                                {visibleIdx}. {reviewer.name}
                                               </span>
                                               {isDone ? (
                                                 <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Submitted</span>
@@ -920,8 +923,9 @@ export const HRAppraisalDashboard: React.FC<HRAppraisalDashboardProps> = ({
                                             </div>
                                           )}
                                         </div>
-                                      );
-                                    })}
+                                        );
+                                      });
+                                    })()}
                                   </div>
                                 </div>
 
